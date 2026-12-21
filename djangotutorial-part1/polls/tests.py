@@ -1,3 +1,6 @@
 from django.test import TestCase
 
-# Create your tests here.
+
+class IndexTests(TestCase):
+    def test_index(self):
+        self.assertContains(self.client.get("/polls/"), "Hello, world.")
