@@ -6,7 +6,7 @@ from .models import Question
 
 def index(request):
     questions = Question.objects.order_by("-pub_date", "-pk")[:5]
-    return HttpResponse(", ".join(q.question_text for q in questions), content_type="text/plain")
+    return render(request, "polls/index.html", {"latest_question_list": questions})
 
 
 def detail(request, question_id):
