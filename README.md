@@ -1,22 +1,20 @@
-# Django polls · Nititorn
-
-แยกโปรเจกต์ฝึกเดิมออกเป็น 3 ช่วงตามบทเรียน แต่ละโฟลเดอร์รันได้เองและมีฐานข้อมูลแยกกัน
-
-| โฟลเดอร์ | ลองเปิดหลังรันเซิร์ฟเวอร์ |
-| --- | --- |
 | djangotutorial-part1 | /polls/ แสดงข้อความทักทาย |
 | djangotutorial-part2 | /admin/ เพิ่มคำถาม หลังสร้างบัญชีด้วย python manage.py createsuperuser |
 | djangotutorial-part3 | /polls/ ดูคำถามล่าสุดและกดดูตัวเลือก |
 
-เปิด Terminal ในโฟลเดอร์ของ Part ที่ต้องการ หลังเปิด venv แล้วรัน
+เปิดใช้งาน venv
+source ~/Desktop/softdev2/.venv/bin/activate
 
-```bash
-python -m pip install -r requirements.txt
+เลือก Part
+cd ~/Desktop/softdev2/Django/softdev2-django/djangotutorial-part1
+cd ~/Desktop/softdev2/Django/softdev2-django/djangotutorial-part2
+cd ~/Desktop/softdev2/Django/softdev2-django/djangotutorial-part3
+
+เปิด Server
+python manage.py runserver
+
+ถ้าเปิด Part นั้นครั้งแรก ให้สร้างตารางฐานข้อมูลก่อนด้วย
 python manage.py migrate
-python manage.py test
-python manage.py runserver 8001
-```
 
-เปิด http://127.0.0.1:8001/polls/ หรือ http://127.0.0.1:8001/admin/
-ใช้ Ctrl+C หยุดก่อนเปลี่ยน Part
-สำหรับ Part 3 บนฐานข้อมูลใหม่ รัน `python manage.py loaddata sample_polls` ก่อนเริ่มเซิร์ฟเวอร์เพื่อโหลดคำถามตัวอย่าง
+สำหรับ Part 3 ถ้าฐานข้อมูลยังว่าง ให้โหลดข้อมูลตัวอย่างด้วย
+python manage.py loaddata sample_polls
