@@ -5,7 +5,8 @@ from .models import Question
 
 
 def index(request):
-    return HttpResponse("Hello, world. You're at the polls index.")
+    questions = Question.objects.order_by("-pub_date", "-pk")[:5]
+    return HttpResponse(", ".join(q.question_text for q in questions), content_type="text/plain")
 
 
 def detail(request, question_id):
